@@ -15,3 +15,7 @@ hl.gesture({
     direction = "horizontal",
     action = "workspace",
 })
+
+touchpad = {
+    natural_scroll = false,
+}
