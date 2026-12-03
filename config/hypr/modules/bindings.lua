@@ -57,3 +57,6 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd("dms screenshot full")) -- Capture the 
 
 -- lock with SUPER + L
 hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
+
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "+1" }))
+hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "-1" }))
