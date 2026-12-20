@@ -44,7 +44,7 @@ if [[ ! -s "$config/hypr/dms/outputs.lua" ]]; then
 fi
 
 # Hyprland
-link_file "$repo/config/hypr/modules" "config/hypr/modules"\
+link_file "$repo/config/hypr/modules" "config/hypr/modules"
 link_file "$repo/config/hypr/hyprland.lua" "$config/hypr/hyprland.lua"
 
 echo "Dotfiles configured successfully."
