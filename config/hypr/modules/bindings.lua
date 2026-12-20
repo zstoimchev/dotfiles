@@ -60,3 +60,5 @@ hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
 
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "+1" }))
 hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "-1" }))
+
+--hl.bind(super .. " + " .. key, hl.dsp.focus({ workspace = "e~" .. workspace }))
