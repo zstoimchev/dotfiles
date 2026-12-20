@@ -48,15 +48,16 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
--- Lock the session when the laptop lid closes.
-hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("dms ipc call lock lock"), { locked = true })
+-- Use the installed Hyprlock if DMS fails to answer a lock request.
+local lock = "timeout 3s dms ipc call lock lock || hyprlock"
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd(lock), { locked = true })
 
 -- screenshot
 hl.bind("Print", hl.dsp.exec_cmd("dms screenshot"))              -- Select an area
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("dms screenshot full")) -- Capture the focused monitor
 
 -- lock with SUPER + L
-hl.bind("SUPER + L", hl.dsp.exec_cmd("dms ipc call lock lock"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd(lock))
 
 hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "+1" }))
 hl.bind("SUPER + mouse_up",   hl.dsp.focus({ workspace = "-1" }))
